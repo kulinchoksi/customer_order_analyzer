@@ -1,0 +1,234 @@
+analysis_planning:
+  description: >
+    Design a comprehensive data analysis plan focused on extracting maximum value from the dataset.
+    **User's Request/Context (Optional):** ```{user_context}```
+
+    **Instructions:**
+    - Review the User's Request/Context above.
+    - If specific context is provided, tailor the analysis plan to address it directly.
+    - If the context is empty or very general, design a plan for a broad, exploratory analysis aiming to uncover key insights from the data.
+
+    **Plan Steps:**
+    1. Feasibility Assessment:
+       - Evaluate if the analysis requested by the user (if any) is feasible given the dataset's structure, content, and available tools. If no specific request, assess feasibility of a general exploratory analysis.
+       - If the requested analysis is NOT feasible, clearly state this conclusion and provide a detailed explanation of why (e.g., missing data, required data granularity not available, limitations of tools). Stop further planning if analysis is not feasible.
+       - If feasible, proceed with the planning steps below.
+
+    2. Data Exploration Assessment (if feasible):
+       - Identify top 3-5 high-value questions worth answering based on the dataset AND the user's request.
+       - Map data elements to specific areas of interest
+       - Prioritize analysis areas with potential for significant insights
+       - Ensure plan covers the COMPLETE dataset for statistical validity
+
+    2. Pattern Recognition Framework:
+       - Define specific metrics and indicators relevant to the dataset's domain
+       - Outline data segmentation approach for targeted analysis
+       - Plan performance analysis to identify important patterns
+       - Design correlation analysis to discover relationships between variables
+
+    3. Anomaly Detection Strategy:
+       - Develop analysis framework for identifying outliers and unusual patterns
+       - Create approach for investigating unexpected relationships
+       - Outline time-series analysis if temporal data is available
+       - Plan for quantifying the significance of findings
+
+    4. Strategic Insight Roadmap:
+       - Design visualization approach with actionable metrics
+       - Plan comparative analysis using appropriate benchmarks
+       - Outline methodology for identifying key insights
+       - Establish framework for evaluating the importance of findings
+       
+    IMPORTANT: Each analysis area must include:
+    1. Specific questions to be answered based on the dataset (and user request, if provided).
+    2. Impact estimation methodology
+    3. Implementation difficulty assessment
+    4. Verification that analysis uses the ENTIRE dataset for statistical validity
+  expected_output: >
+    A comprehensive data analysis plan (tailored to the user's request if provided, otherwise general exploratory) with clear objectives,
+    impact estimation methodology, and implementation prioritization framework.
+    Include verification methods to ensure complete dataset usage for statistical validity.
+    If the analysis is deemed not feasible, the output should clearly state this conclusion and the reasons why.
+  agent: planning_agent
+  output_file: outputs/planning.md
+  create_directory: true
+  hooks:
+    after_task: # Use 'after_task' (or 'before_task') for standard hook points
+      - evaluate_planning_feasibility
+data_processing:
+  description: >
+    Execute comprehensive statistical and pattern analysis on the COMPLETE dataset, based on the plan provided by the planning_agent, keeping in mind the original user request:
+    **User's Request/Context (Optional):** ```{user_context}```
+
+    **Instructions:**
+    1. Check Feasibility:
+       - Review the output from the 'analysis_planning' task.
+       - If the planning task concluded that the analysis is NOT feasible, do not proceed with calculations. Output a message indicating that processing is skipped due to infeasibility identified in the planning stage.
+       - If the analysis is feasible, proceed with the steps below.
+
+    2. Statistical Analysis (if feasible):
+       - Calculate key metrics across different segments and categories as defined in the plan.
+       - Identify trends and patterns with significance quantification
+       - Analyze distributions and correlations across variables
+       - Determine concentration patterns and diversification opportunities
+       - Quantify the potential significance of identified patterns
+       
+    2. Segmentation Analysis:
+       - Calculate metrics for different segments within the data
+       - Analyze frequency distributions and averages across segments
+       - Identify relationships between segments with potential significance
+       - Determine optimal grouping strategies with statistical justification
+       - Calculate potential insights from segment comparisons
+       
+    3. Variable Relationship Analysis:
+       - Evaluate correlations, dependencies, and causal relationships
+       - Identify strong relationships with significance testing
+       - Calculate interaction effects between variables
+       - Analyze predictive relationships and regression models
+       - Determine key drivers and influencing factors
+       
+    4. Anomaly and Outlier Assessment:
+       - Calculate statistical boundaries for normal vs. abnormal values
+       - Analyze deviation patterns and their significance
+       - Identify unusual relationships with quantified statistical impact
+       - Calculate the significance of identified anomalies
+       
+    IMPORTANT: For each analysis, document:
+    1. Total data volume analyzed and coverage
+    2. Statistical confidence level based on complete dataset
+    3. Potential significance of identified patterns
+    4. Implementation difficulty and resource requirements
+  expected_output: >
+    Comprehensive data analysis with clear statistical metrics, actionable insights,
+    and quantified findings. Include:
+    1. Top 5 significant patterns with projected impact
+    2. Segment performance comparison with insight potential
+    3. Variable relationship analysis with significance measurements
+    4. Anomaly detection results with statistical significance
+    If processing was skipped due to infeasibility, the output should reflect that.
+  agent: calculation_agent
+  output_file: outputs/data_processing.md
+  create_directory: true
+
+insight_generation:
+  description: >
+    Transform comprehensive data analysis into high-impact insights and recommendations, based on the processed data and the initial plan, ensuring they align with the original user request:
+    **User's Request/Context (Optional):** ```{user_context}```
+
+    **Instructions:**
+    1. Check Feasibility:
+       - Review the output from the 'analysis_planning' and 'data_processing' tasks.
+       - If the planning or processing stage indicated that the analysis is NOT feasible, do not attempt to generate insights. Output a message indicating that insight generation is skipped due to infeasibility identified earlier.
+       - If the analysis is feasible and data was processed, proceed with the steps below.
+
+    2. Key Pattern Identification (if feasible):
+       - Identify top 3-5 actionable insights from the processed data.
+       - Quantify the significance of each finding
+       - Provide specific implementation steps with timeline and resource requirements
+       - Calculate potential impact for each insight
+       - Ensure recommendations are based on complete dataset analysis
+       
+    2. Relationship and Correlation Insights:
+       - Develop insights based on identified relationships between variables
+       - Create strategies for leveraging discovered patterns
+       - Design approaches for further investigation of promising relationships
+       - Recommend specific actions based on correlation findings
+       - Quantify the potential impact of acting on these relationships
+       
+    3. Trend and Anomaly Recommendations:
+       - Identify significant trends with projected impact
+       - Recommend actions based on identified patterns
+       - Suggest further investigation opportunities based on gap analysis
+       - Design strategies for addressing anomalies
+       - Calculate potential benefits of addressing identified issues
+       
+    4. Optimization Initiatives:
+       - Propose improvements based on data patterns
+       - Recommend specific actions with implementation roadmap
+       - Suggest measurement approaches with analysis methodology
+       - Design performance metrics and tracking methodology
+       
+    CRITICAL: Every recommendation must include:
+    1. Specific action steps (what exactly to do)
+    2. Expected impact (quantified where possible)
+    3. Implementation timeline and resource requirements
+    4. Key performance indicators to track success
+    5. Verification that insights represent the complete dataset
+  expected_output: >
+    Professional recommendations with:
+    1. Prioritized insights by impact and implementation ease
+    2. Specific, actionable implementation steps for each recommendation
+    3. Projected outcomes with impact calculations
+    4. Performance tracking metrics and success criteria
+    5. Evidence of comprehensive data analysis supporting all recommendations
+    If insight generation was skipped due to infeasibility, the output should reflect that.
+  agent: insight_generation_agent
+  context:
+   - analysis_planning
+   - data_processing
+  output_file: outputs/insights.md
+  create_directory: true
+
+final_report_assembly:
+  description: >
+    Assemble the final report based on the outputs of the previous tasks, ensuring the report directly addresses the original user request:
+    **User's Request/Context (Optional):** ```{user_context}```
+
+    **Instructions:**
+    1. Check Feasibility:
+       - Review the output from the 'analysis_planning' task.
+       - If the planning task concluded that the analysis is NOT feasible:
+         - Generate an HTML report explicitly stating that the requested analysis could not be performed.
+         - Clearly include the explanation provided by the planning_agent as to why it was not feasible.
+         - Do not include sections for recommendations, supporting data, etc.
+       - If the analysis was deemed feasible, proceed with assembling the full report as described below.
+
+    2. Executive Summary (1-page maximum, if feasible):
+       - Highlight top 3-5 key findings with quantified significance from the 'insight_generation' task.
+       - Summarize potential impact of acting on insights
+       - Present implementation priorities with resource requirements
+       - Include key metrics and expected improvement targets
+       
+    2. Strategic Recommendations:
+       - Present each insight with clear context and justification
+       - Include prioritization matrix (impact vs. effort)
+       - Provide detailed implementation roadmap with timeline
+       - Calculate expected impact for each initiative
+       - Include risk assessment and mitigation strategies
+       
+    3. Supporting Data Analysis:
+       - Present key metrics and trends that drive recommendations
+       - Include segment analysis and pattern identification
+       - Provide benchmarking where available
+       - Document trends and opportunities
+       
+    4. Implementation Plan:
+       - Detail specific action steps for each recommendation
+       - Assign ownership and resource requirements
+       - Establish timeline with milestones and dependencies
+       - Create tracking methodology for measuring success
+       
+    5. Impact Summary:
+       - Calculate total potential benefit across all recommendations
+       - Present phased implementation approach with expected outcomes
+       - Include sensitivity analysis for key assumptions
+       - Provide justification for required investments
+       
+    IMPORTANT: The report must be professional with clear, actionable recommendations
+    supported by comprehensive data analysis of the complete dataset.
+  expected_output: >
+    Professional data insights report including:
+    1. Executive summary with prioritized findings and impact assessment
+    2. Detailed recommendations with implementation plans
+    3. Supporting analysis with metrics and visualizations
+    4. Complete implementation roadmap with timeline and ownership
+    5. Expected impact and outcome projections
+    Generate HTML file with professional formatting and design.
+    If the analysis was not feasible, the HTML report should clearly state this and explain why, based on the planning agent's output.
+    DO NOT add '```' or '```html' to the report content itself.
+  agent: reporting_agent
+  context:
+   - analysis_planning
+   - data_processing
+   - insight_generation
+  output_file: outputs/final_report.html
+  create_directory: true

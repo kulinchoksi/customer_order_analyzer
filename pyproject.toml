@@ -1,0 +1,30 @@
+[project]
+name = "customer_order_analyzer"
+version = "0.1.0"
+description = "customer_order_analyzer using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<=3.13"
+dependencies = [
+    "crewai[tools]>=0.105.0,<1.0.0",
+    "langchain-google-genai>=2.1.2",
+    "matplotlib>=3.10.1",
+    "numpy>=2.2.4",
+    "pandas>=2.2.3",
+    "scipy>=1.15.2",
+    "seaborn>=0.13.2",
+    "streamlit>=1.44.0",
+]
+
+[project.scripts]
+customer_order_analyzer = "customer_order_analyzer.main:run"
+run_crew = "customer_order_analyzer.main:run"
+train = "customer_order_analyzer.main:train"
+replay = "customer_order_analyzer.main:replay"
+test = "customer_order_analyzer.main:test"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
